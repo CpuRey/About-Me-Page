@@ -606,6 +606,65 @@ img {
     outline-offset: 3px;
 }
 
+.future .winter-card .project-visit-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    max-width: 100%;
+    min-height: 48px;
+    margin: 4px 0 16px;
+    padding: 11px 16px;
+    border: 1px solid #315d77;
+    border-radius: 8px;
+    background: #315d77;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 2px 6px rgba(36, 70, 91, 0.14);
+    transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.future .project-visit-link--counter {
+    border-color: #315d77;
+    background: #315d77;
+}
+
+.future .project-visit-link--bicol {
+    border-color: #47734b;
+    background: #47734b;
+}
+
+.future .project-visit-arrow {
+    color: rgba(255, 255, 255, 0.9);
+    transition: transform 160ms ease;
+}
+
+.future .project-visit-link:hover {
+    color: #ffffff;
+    box-shadow: 0 4px 9px rgba(36, 70, 91, 0.2);
+    transform: translateY(-1px);
+}
+
+.future .project-visit-link--counter:hover {
+    border-color: #24465b;
+    background: #24465b;
+}
+
+.future .project-visit-link--bicol:hover {
+    border-color: #365c3b;
+    background: #365c3b;
+}
+
+.future .project-visit-link:hover .project-visit-arrow {
+    transform: translate(1px, -1px);
+}
+
+.future .project-visit-link:focus-visible {
+    outline: 2px solid rgba(49, 93, 119, 0.5);
+    outline-offset: 3px;
+}
+
 .future .winter-game .game-note {
     margin: 0 0 14px;
     padding: 8px 10px;
