@@ -495,10 +495,90 @@ img {
     font-size: 1.55rem;
 }
 
+.inspiration-list > .book-feature-title {
+    margin-bottom: 16px;
+    padding-bottom: 0;
+    border-bottom: 0;
+    font-size: clamp(1.3rem, 2vw, 1.55rem);
+    font-variant: small-caps;
+    letter-spacing: 0.04em;
+    line-height: 1.25;
+}
+
+.book-feature-title::after {
+    display: block;
+    width: 68px;
+    height: 2px;
+    margin-top: 9px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #a77748, rgba(167, 119, 72, 0));
+    content: "";
+}
+
 .inspiration-list > p:not(.season-label) {
     max-width: 850px;
     margin: 12px 0;
     color: var(--autumn-muted);
+}
+
+.book-page {
+    max-width: 850px;
+    margin: 14px 0 24px;
+    padding: clamp(18px, 3vw, 30px);
+    border: 1px solid rgba(98, 55, 31, 0.2);
+    border-radius: 4px;
+    background: linear-gradient(135deg, #fffaf0, #f6ead5);
+    box-shadow: 0 8px 22px rgba(45, 37, 27, 0.12), inset 0 0 0 5px rgba(98, 55, 31, 0.05);
+    color: var(--autumn-ink);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.9;
+}
+
+.book-page > p {
+    margin: 0 0 14px;
+    color: inherit;
+}
+
+.book-page > p + p {
+    text-indent: 1.25em;
+}
+
+.book-page > p:last-child {
+    margin-bottom: 0;
+}
+
+.inspiration-feature {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.4fr);
+    align-items: stretch;
+    max-width: 940px;
+    margin: 14px 0 30px;
+    overflow: hidden;
+    border: 1px solid rgba(98, 55, 31, 0.2);
+    border-radius: 8px;
+    background: #f6ead5;
+    box-shadow: 0 8px 22px rgba(45, 37, 27, 0.12);
+}
+
+.inspiration-feature > .inspiration-cover {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    margin: 0;
+    border-radius: 0;
+    object-fit: contain;
+    box-shadow: none;
+    background: #f6ead5;
+}
+
+.inspiration-feature > .book-page {
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+    border: 0;
+    border-left: 1px solid rgba(98, 55, 31, 0.16);
+    border-radius: 0;
+    box-shadow: none;
 }
 
 .inspiration-gallery {
@@ -520,14 +600,14 @@ img {
 .inspiration-cover {
     width: min(100%, 480px);
     height: auto;
-    max-height: 360px;
     margin: 14px 0 20px;
     object-position: center;
 }
 
 .vinland-video {
     display: block;
-    width: min(100%, 720px);
+    width: min(100%, 850px);
+    aspect-ratio: 16 / 9;
     height: auto;
     margin: 14px 0 20px;
     border: 1px solid var(--line);
@@ -814,6 +894,21 @@ img {
         grid-template-columns: 1fr;
     }
 
+    .inspiration-feature {
+        grid-template-columns: 1fr;
+    }
+
+    .inspiration-feature > .inspiration-cover {
+        width: min(100%, 480px);
+        height: auto;
+        justify-self: center;
+    }
+
+    .inspiration-feature > .book-page {
+        border-top: 1px solid rgba(98, 55, 31, 0.16);
+        border-left: 0;
+    }
+
     .future .winter-wide {
         grid-column: auto;
     }
@@ -933,6 +1028,10 @@ img {
     .project-gallery {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
+    }
+
+    .inspiration-gallery {
+        grid-template-columns: 1fr;
     }
 
     .inspiration-gallery img,
