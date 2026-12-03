@@ -699,8 +699,7 @@ img {
     display: block;
     width: 100%;
     max-width: 900px;
-    aspect-ratio: 16 / 9;
-    height: auto;
+    height: min(506px, 56.25vw);
     margin: 14px 0 20px;
     border: 1px solid rgba(98, 55, 31, 0.2);
     border-radius: 4px;
@@ -721,21 +720,35 @@ img {
 .future {
     padding: clamp(24px, 5vw, 56px);
     background:
-        linear-gradient(135deg, rgba(24, 38, 48, 0.36), rgba(24, 38, 48, 0.18)),
+        linear-gradient(135deg, rgba(16, 38, 51, 0.62), rgba(70, 107, 126, 0.22)),
         url("images/background-img/winter.png") center / cover;
+    background-attachment: scroll, fixed;
 }
 
 .future-content > .season-label {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 10px;
+    padding: 6px 11px;
+    border: 1px solid rgba(36, 70, 91, 0.16);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.5);
     color: var(--winter-ink);
 }
 
 .future-content {
     color: var(--winter-ink);
-    background: var(--winter-card);
+    border-color: rgba(255, 255, 255, 0.82);
+    background:
+        linear-gradient(145deg, rgba(237, 247, 251, 0.97), rgba(207, 229, 238, 0.97));
+    box-shadow:
+        0 18px 48px rgba(16, 38, 51, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.86);
 }
 
 .future-content .section-title {
     color: var(--winter-ink);
+    letter-spacing: -0.035em;
 }
 
 .future-content .back-to-top {
@@ -747,26 +760,52 @@ img {
 }
 
 .future-intro {
-    max-width: 720px;
+    max-width: 74ch;
     margin: -4px 0 24px;
+    padding: 14px 18px;
+    border-left: 3px solid rgba(36, 70, 91, 0.48);
+    border-radius: 0 14px 14px 0;
     color: var(--winter-muted);
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.38));
+    font-size: clamp(1rem, 1.1vw, 1.125rem);
+    line-height: 1.65;
 }
 
 .future-content > .system-unit {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.9fr) minmax(0, 1.1fr);
+    align-items: stretch;
     overflow: hidden;
     margin: 18px 0 24px;
-    border: 1px solid rgba(36, 70, 91, 0.14);
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(36, 70, 91, 0.18);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.76);
+    box-shadow: 0 12px 30px rgba(36, 70, 91, 0.09);
 }
 
 .future-content > .system-unit img {
     display: block;
     width: 100%;
     height: auto;
-    max-height: 520px;
+    min-width: 0;
     object-fit: contain;
     background: #edf1f2;
+}
+
+.future-content > .system-unit > .system-unit-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    min-width: 0;
+    padding: clamp(18px, 3vw, 32px);
+    border-left: 1px solid rgba(36, 70, 91, 0.14);
+    background: rgba(255, 255, 255, 0.45);
+}
+
+.future-content > .system-unit > .system-unit-copy > p {
+    margin: 0;
+    color: var(--winter-muted);
 }
 
 .project-gallery {
@@ -810,14 +849,108 @@ img {
 .future .winter-card {
     min-width: 0;
     padding: clamp(16px, 2.5vw, 24px);
-    border: 1px solid rgba(36, 70, 91, 0.14);
-    border-radius: 16px;
-    background: var(--winter-card-soft);
-    box-shadow: 0 8px 22px rgba(45, 57, 66, 0.08);
+    border: 1px solid rgba(36, 70, 91, 0.16);
+    border-radius: 18px;
+    background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(232, 243, 248, 0.92));
+    box-shadow:
+        0 10px 26px rgba(45, 57, 66, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.86);
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.future .winter-card:not(.winter-game):hover {
+    border-color: rgba(49, 93, 119, 0.28);
+    box-shadow:
+        0 14px 32px rgba(45, 57, 66, 0.11),
+        inset 0 1px 0 rgba(255, 255, 255, 0.86);
+    transform: translateY(-2px);
 }
 
 .future .winter-wide {
     grid-column: 1 / -1;
+}
+
+.future .winter-foundations {
+    grid-column: 1 / -1;
+}
+
+.game-development-aspiration {
+    max-width: 760px;
+    margin: 0 0 8px;
+    padding: 14px 18px;
+    border-left: 3px solid rgba(36, 70, 91, 0.38);
+    border-radius: 0 12px 12px 0;
+    background: rgba(255, 255, 255, 0.52);
+}
+
+.game-development-subsection {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(36, 70, 91, 0.16);
+}
+
+.java-principles-layout {
+    display: grid;
+    gap: 12px;
+}
+
+.java-principles-overview,
+.java-principles-work {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+    gap: clamp(14px, 2.5vw, 24px);
+}
+
+.java-principles-overview {
+    align-items: stretch;
+}
+
+.java-principles-work {
+    align-items: stretch;
+}
+
+.java-principles-learning {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+}
+
+.java-principles-topic {
+    min-width: 0;
+    padding: clamp(14px, 2vw, 20px);
+    border: 1px solid rgba(36, 70, 91, 0.14);
+    border-radius: 14px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(236, 245, 249, 0.68));
+}
+
+.java-principles-comparison {
+    padding: 12px 16px;
+}
+
+.java-principles-comparison h5 {
+    margin-bottom: 4px;
+}
+
+.future .java-principles-comparison p {
+    margin: 4px 0 0;
+}
+
+.future .java-principles-topic img {
+    width: 100%;
+    height: 150px;
+    margin: 12px 0;
+    border-radius: 8px;
+    background: white;
+    object-fit: contain;
+}
+
+.future .java-principles-topic .java-flowchart {
+    width: min(100%, 380px);
+    height: auto;
+    max-height: 680px;
+    margin: 14px auto;
+    object-fit: contain;
 }
 
 .future .winter-card h3,
@@ -828,8 +961,11 @@ img {
 
 .future .winter-card h3 {
     margin: 0 0 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(36, 70, 91, 0.13);
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.35rem;
+    font-size: clamp(1.35rem, 2vw, 1.6rem);
+    letter-spacing: -0.02em;
 }
 
 .future .winter-card h4 {
@@ -840,6 +976,21 @@ img {
 .future .winter-card h5 {
     margin: 18px 0 8px;
     font-size: 1rem;
+}
+
+.future .game-development-aspiration h4 {
+    margin-top: 0;
+}
+
+.future .game-development-subsection > h4 {
+    margin: 0 0 10px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.2rem, 2vw, 1.55rem);
+}
+
+.future .java-principles-topic h4,
+.future .java-principles-topic h5 {
+    margin-top: 0;
 }
 
 .future .winter-card p {
@@ -956,6 +1107,19 @@ img {
     color: var(--winter-ink);
 }
 
+.scratch-game-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.future .winter-game h5 {
+    margin: 0 0 10px;
+    font-size: 1.15rem;
+}
+
 .future .winter-gallery {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1011,7 +1175,7 @@ img {
     letter-spacing: 0.04em;
 }
 
-.future .roblox-project-heading h4 {
+.future .roblox-project-heading h5 {
     margin: 0;
     font-family: Georgia, "Times New Roman", serif;
     font-size: clamp(1.2rem, 2vw, 1.55rem);
@@ -1026,7 +1190,7 @@ img {
 }
 
 .future .roblox-project-gallery--krau {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .future .roblox-project-gallery--krau figure {
@@ -1117,6 +1281,25 @@ img {
         grid-template-columns: 1fr;
     }
 
+    .java-principles-overview,
+    .java-principles-work {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .future-content > .system-unit {
+        grid-template-columns: 1fr;
+    }
+
+    .future-content > .system-unit img {
+        width: min(100%, 520px);
+        justify-self: center;
+    }
+
+    .future-content > .system-unit > .system-unit-copy {
+        border-top: 1px solid rgba(36, 70, 91, 0.14);
+        border-left: 0;
+    }
+
     .inspirations {
         background-attachment: scroll;
     }
@@ -1135,6 +1318,10 @@ img {
     }
 
     .future .roblox-project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .scratch-game-grid {
         grid-template-columns: 1fr;
     }
 
