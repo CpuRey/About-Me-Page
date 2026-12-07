@@ -1379,100 +1379,214 @@ img {
 .future .winter-skills .contact-layout {
     display: grid;
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    align-items: start;
+    align-items: stretch;
     gap: 20px;
     margin: 14px 0 20px;
 }
 
-.future .winter-skills .contact-preview {
-    position: sticky;
-    top: 20px;
-    display: block;
-    min-height: 280px;
-    aspect-ratio: 1;
-    overflow: hidden;
-    padding: 8px;
-    border: 1px solid rgba(49, 93, 119, 0.24);
-    border-radius: 20px;
-    background: linear-gradient(145deg, #d9eaf1, #ffffff 48%, #bad4df);
-    box-shadow: 0 14px 30px rgba(36, 70, 91, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+.future .winter-skills .contact-profile {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 12px;
+    min-width: 0;
 }
 
-.future .winter-skills .contact-preview::after {
-    position: absolute;
-    bottom: 20px;
-    left: 20px;
-    padding: 7px 10px;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    border-radius: 999px;
-    color: #ffffff;
-    background: rgba(25, 55, 72, 0.68);
-    content: "Contact preview";
-    font-size: 0.68rem;
-    font-weight: 750;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    pointer-events: none;
+.future .winter-skills .contact-preview {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #ffffff;
+    box-shadow: 0 16px 34px rgba(22, 48, 65, 0.2), 0 0 0 5px rgba(255, 255, 255, 0.62);
 }
 
 .future .winter-skills .contact-preview img {
     position: absolute;
-    inset: 8px;
+    inset: 0;
     display: block;
-    width: calc(100% - 16px);
-    height: calc(100% - 16px);
+    width: 100%;
+    height: 100%;
     margin: 0;
-    border-radius: 14px;
+    border-radius: inherit;
     object-fit: cover;
     transition: opacity 160ms ease;
 }
 
+.future .winter-skills .contact-profile-details {
+    display: grid;
+    align-content: space-between;
+    gap: 12px;
+    margin: 0;
+    padding: 18px;
+    border: 1px solid rgba(36, 70, 91, 0.12);
+    border-left: 4px solid #315d77;
+    border-radius: 16px;
+    color: var(--winter-ink);
+    background: linear-gradient(145deg, #ffffff, #eaf4f8 76%);
+    box-shadow: 0 12px 26px rgba(36, 70, 91, 0.1), inset 0 1px 0 #ffffff;
+}
+
+.future .winter-skills .contact-profile-details > div {
+    display: grid;
+    grid-template-columns: minmax(70px, 0.75fr) minmax(0, 1.25fr);
+    align-items: start;
+    gap: 12px;
+    padding: 8px 10px;
+    border: 1px solid rgba(36, 70, 91, 0.07);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow: 0 3px 8px rgba(36, 70, 91, 0.04);
+}
+
+.future .winter-skills .contact-profile-details dt,
+.future .winter-skills .contact-profile-details dd {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+.future .winter-skills .contact-profile-details dt {
+    color: #315d77;
+    font-weight: 750;
+}
+
+.future .winter-skills .contact-profile-details dd {
+    font-weight: 550;
+}
+
 .future .winter-skills .contact-list {
     display: grid;
-    gap: 10px;
+    gap: 12px;
 }
 
 .future .winter-skills .contact-entry {
-    padding: 14px 16px;
-    border: 1px solid rgba(36, 70, 91, 0.14);
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.72);
-    transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    padding: 18px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 16px;
+    background: linear-gradient(135deg, #ffffff, #edf5f8);
+    box-shadow: 0 10px 22px rgba(22, 48, 65, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
 .future .winter-skills .contact-entry:hover,
 .future .winter-skills .contact-entry:focus-within {
-    border-color: rgba(49, 93, 119, 0.45);
-    background: #ffffff;
-    box-shadow: 0 6px 16px rgba(36, 70, 91, 0.1);
-    transform: translateY(-1px);
+    border-color: rgba(255, 255, 255, 0.72);
+    box-shadow: 0 16px 30px rgba(22, 48, 65, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    transform: translateY(-2px);
+}
+
+.future .winter-skills .contact-entry--facebook {
+    border-color: rgba(255, 255, 255, 0.34);
+    color: #ffffff;
+    background:
+        radial-gradient(circle at 100% 0, rgba(255, 255, 255, 0.22), transparent 42%),
+        linear-gradient(135deg, #1877f2, #0d62d8);
+}
+
+.future .winter-skills .contact-entry--github {
+    border-color: rgba(255, 255, 255, 0.14);
+    color: #f0f6fc;
+    background:
+        radial-gradient(circle at 100% 0, rgba(88, 166, 255, 0.18), transparent 42%),
+        linear-gradient(135deg, #171d25, #0d1117);
+}
+
+.future .winter-skills .contact-entry--scratch {
+    border-color: rgba(255, 255, 255, 0.42);
+    color: #1f1f1f;
+    background:
+        radial-gradient(circle at 100% 0, rgba(255, 255, 255, 0.38), transparent 42%),
+        linear-gradient(135deg, #ffbd3b, #ff9f0a);
+}
+
+.future .winter-skills .contact-entry--sololearn {
+    border-color: rgba(255, 255, 255, 0.32);
+    color: #ffffff;
+    background:
+        radial-gradient(circle at 100% 0, rgba(255, 255, 255, 0.2), transparent 42%),
+        linear-gradient(135deg, #f04444, #cf2027);
 }
 
 .future .winter-skills .contact-entry .contact-item {
-    margin: 0 0 5px;
+    margin: 0;
+    color: inherit;
 }
 
 .future .winter-skills .contact-entry p {
     margin: 0;
+    color: inherit;
     font-size: 0.88rem;
     line-height: 1.55;
 }
 
 .future .winter-skills .contact-entry a:focus-visible {
-    outline: 2px solid rgba(49, 93, 119, 0.55);
+    outline: 2px solid currentColor;
     outline-offset: 3px;
 }
 
+.future .winter-skills .contact-entry a {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 0;
+    padding: 7px 13px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    color: inherit;
+    background: rgba(255, 255, 255, 0.16);
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.35;
+    text-decoration: none;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.future .winter-skills .contact-entry--facebook a,
+.future .winter-skills .contact-entry--github a,
+.future .winter-skills .contact-entry--sololearn a {
+    background: rgba(0, 0, 0, 0.16);
+}
+
+.future .winter-skills .contact-entry--facebook a:hover,
+.future .winter-skills .contact-entry--facebook a:focus-visible,
+.future .winter-skills .contact-entry--github a:hover,
+.future .winter-skills .contact-entry--github a:focus-visible,
+.future .winter-skills .contact-entry--sololearn a:hover,
+.future .winter-skills .contact-entry--sololearn a:focus-visible {
+    background: rgba(0, 0, 0, 0.28);
+}
+
+.future .winter-skills .contact-entry a:hover,
+.future .winter-skills .contact-entry a:focus-visible {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
+}
+
 .future .winter-skills .contact-details {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 24px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
     padding-top: 14px;
     border-top: 1px solid rgba(36, 70, 91, 0.13);
 }
 
 .future .winter-skills .contact-details h4 {
     margin: 0;
+    padding: 14px 16px;
+    border: 1px solid rgba(36, 70, 91, 0.12);
+    border-left: 3px solid #315d77;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #ffffff, #edf5f8);
+    font-size: 0.92rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+    box-shadow: 0 8px 18px rgba(36, 70, 91, 0.08);
 }
 
 @media (max-width: 760px) {
@@ -1526,14 +1640,20 @@ img {
 
     .future .winter-skills .contact-layout {
         grid-template-columns: 1fr;
+        align-items: start;
+    }
+
+    .future .winter-skills .contact-profile {
+        grid-template-rows: auto auto;
+    }
+
+    .future .winter-skills .contact-details {
+        grid-template-columns: 1fr;
     }
 
     .future .winter-skills .contact-preview {
-        position: relative;
-        top: auto;
-        width: min(100%, 340px);
-        min-height: 0;
-        justify-self: center;
+        width: 100%;
+        justify-self: stretch;
     }
 
     .certificate-grid {
