@@ -689,12 +689,43 @@
                         </article>
                     </div>
 
-                    <h4>Socials</h4>
-                    <p><strong>Facebook:</strong> Reynaldino S. Bindoy</p>
-                    <p><strong>GitHub:</strong> <a href="https://github.com/CpuRey">CpuRey</a></p>
-                    <p><strong>Scratch:</strong> <a href="https://scratch.mit.edu/users/CpuRey/">CpuRey</a></p>
-                    <p><strong>Gmail:</strong> bindoyreynaldino07@gmail.com</p>
-                    <p><strong>Cellphone:</strong> 09910477485</p>
+                    <h3>Contacts:</h3>
+                    <div class="contact-layout">
+                        <div class="contact-preview">
+                            <img id="contact-preview-image" src="images/Contacts/facebook.jpg"
+                                alt="Facebook profile image">
+                        </div>
+                        <div class="contact-list" aria-label="Social accounts">
+                            <article class="contact-entry" data-contact-image="images/Contacts/facebook.jpg"
+                                data-contact-alt="Facebook profile image">
+                                <h4 class="contact-item"><strong>Facebook Account:</strong> <a
+                                        href="https://m.facebook.com/reynaldinno.bindoy/">Click To View</a></h4>
+                                <p>My main Facebook account, I generally used for everyday use.</p>
+                            </article>
+                            <article class="contact-entry" data-contact-image="images/Contacts/github.jpg"
+                                data-contact-alt="GitHub profile image">
+                                <h4 class="contact-item"><strong>GitHub Account:</strong> <a
+                                        href="https://github.com/CpuRey">Click To View</a></h4>
+                                <p>My GitHub account, where I host my coding projects.</p>
+                            </article>
+                            <article class="contact-entry" data-contact-image="images/Contacts/scratch.jpg"
+                                data-contact-alt="Scratch profile image">
+                                <h4 class="contact-item"><strong>Scratch Account:</strong> <a
+                                        href="https://scratch.mit.edu/users/CpuRey/">Click To View</a></h4>
+                                <p>My Scratch account, where I create scratch games and make things that I want.</p>
+                            </article>
+                            <article class="contact-entry" data-contact-image="images/Contacts/sololearn.jpg"
+                                data-contact-alt="SoloLearn profile image">
+                                <h4 class="contact-item"><strong>SoloLearn Account:</strong> <a
+                                        href="https://www.sololearn.com/en/profile/37121881">Click To View</a></h4>
+                                <p>An account where I earned certificates related to coding. I used this to regularly sharpen and develop my skills related to software skills.</p>
+                            </article>
+                        </div>
+                    </div>
+                    <div class="contact-details">
+                        <h4><strong>Gmail:</strong> bindoyreynaldino07@gmail.com</h4>
+                        <h4><strong>Cellphone:</strong> 09910477485</h4>
+                    </div>
                 </section>
             </div>
             <a class="back-to-top" href="#top">Back to the beginning ↑</a>
@@ -720,6 +751,19 @@
 
             filmChapters.forEach((chapter) => chapterObserver.observe(chapter));
         }
+
+        const contactPreviewImage = document.querySelector("#contact-preview-image");
+        const contactEntries = document.querySelectorAll(".contact-entry");
+
+        contactEntries.forEach((entry) => {
+            const showContactImage = () => {
+                contactPreviewImage.src = entry.dataset.contactImage;
+                contactPreviewImage.alt = entry.dataset.contactAlt;
+            };
+
+            entry.addEventListener("mouseenter", showContactImage);
+            entry.addEventListener("focusin", showContactImage);
+        });
     </script>
 </body>
 

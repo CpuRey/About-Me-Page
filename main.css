@@ -1376,6 +1376,105 @@ img {
     line-height: 1.55;
 }
 
+.future .winter-skills .contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: start;
+    gap: 20px;
+    margin: 14px 0 20px;
+}
+
+.future .winter-skills .contact-preview {
+    position: sticky;
+    top: 20px;
+    display: block;
+    min-height: 280px;
+    aspect-ratio: 1;
+    overflow: hidden;
+    padding: 8px;
+    border: 1px solid rgba(49, 93, 119, 0.24);
+    border-radius: 20px;
+    background: linear-gradient(145deg, #d9eaf1, #ffffff 48%, #bad4df);
+    box-shadow: 0 14px 30px rgba(36, 70, 91, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.future .winter-skills .contact-preview::after {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    padding: 7px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    color: #ffffff;
+    background: rgba(25, 55, 72, 0.68);
+    content: "Contact preview";
+    font-size: 0.68rem;
+    font-weight: 750;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    pointer-events: none;
+}
+
+.future .winter-skills .contact-preview img {
+    position: absolute;
+    inset: 8px;
+    display: block;
+    width: calc(100% - 16px);
+    height: calc(100% - 16px);
+    margin: 0;
+    border-radius: 14px;
+    object-fit: cover;
+    transition: opacity 160ms ease;
+}
+
+.future .winter-skills .contact-list {
+    display: grid;
+    gap: 10px;
+}
+
+.future .winter-skills .contact-entry {
+    padding: 14px 16px;
+    border: 1px solid rgba(36, 70, 91, 0.14);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.72);
+    transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.future .winter-skills .contact-entry:hover,
+.future .winter-skills .contact-entry:focus-within {
+    border-color: rgba(49, 93, 119, 0.45);
+    background: #ffffff;
+    box-shadow: 0 6px 16px rgba(36, 70, 91, 0.1);
+    transform: translateY(-1px);
+}
+
+.future .winter-skills .contact-entry .contact-item {
+    margin: 0 0 5px;
+}
+
+.future .winter-skills .contact-entry p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+}
+
+.future .winter-skills .contact-entry a:focus-visible {
+    outline: 2px solid rgba(49, 93, 119, 0.55);
+    outline-offset: 3px;
+}
+
+.future .winter-skills .contact-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(36, 70, 91, 0.13);
+}
+
+.future .winter-skills .contact-details h4 {
+    margin: 0;
+}
+
 @media (max-width: 760px) {
     .future {
         background-attachment: scroll, scroll;
@@ -1423,6 +1522,18 @@ img {
 
     .future .winter-skills {
         grid-column: auto;
+    }
+
+    .future .winter-skills .contact-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .future .winter-skills .contact-preview {
+        position: relative;
+        top: auto;
+        width: min(100%, 340px);
+        min-height: 0;
+        justify-self: center;
     }
 
     .certificate-grid {
