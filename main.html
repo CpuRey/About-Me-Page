@@ -9,17 +9,17 @@
     <link rel="stylesheet" href="main.css">
 </head>
 
-<body>
+<body data-season="summer">
     <header class="site-header">
         <a class="site-brand" href="#top">My Everchanging Seasons</a>
         <nav aria-label="Main navigation">
-            <a href="#family">Summer</a>
-            <a href="#moments">Spring</a>
-            <a href="#inspirations">Autumn</a>
-            <a href="#future">Winter</a>
+            <a class="season-link season-link--summer is-active" href="#family">Summer</a>
+            <a class="season-link season-link--spring" href="#moments">Spring</a>
+            <a class="season-link season-link--autumn" href="#inspirations">Autumn</a>
+            <a class="season-link season-link--winter" href="#future">Winter</a>
         </nav>
     </header>
-    <div class="introduction">
+    <div class="introduction season-reveal">
         <section class="welcome" id="top">
             <p class="eyebrow">A little about my journey</p>
             <h1>Growing through every season</h1>
@@ -114,7 +114,7 @@
         </article>
     </div>
 
-    <div class="intimate-moments" id="moments">
+    <div class="intimate-moments season-reveal" id="moments">
         <article class="intimate">
             <p class="season-label">Spring · Moments that stay</p>
             <h2 class="section-title">Little moments, lasting memories</h2>
@@ -199,7 +199,7 @@
     </div>
 
 
-    <div class="inspirations" id="inspirations">
+    <div class="inspirations season-reveal" id="inspirations">
         <article class="inspiration-list">
             <p class="season-label">Autumn · Stories that inspire me</p>
             <h2 class="section-title">Worlds and ideas I carry with me</h2>
@@ -333,7 +333,7 @@
 
 
 
-    <div class="future" id="future">
+    <div class="future season-reveal" id="future">
         <article class="future-content">
             <p class="season-label">Winter · The road ahead</p>
             <h2 class="section-title">The path I will take</h2>
@@ -736,8 +736,16 @@
                         </div>
                     </div>
                     <div class="contact-details">
-                        <h4><strong>Gmail:</strong> bindoyreynaldino07@gmail.com</h4>
-                        <h4><strong>Cellphone:</strong> 09910477485</h4>
+                        <h4 class="contact-detail--email">
+                            <span class="contact-detail-icon" aria-hidden="true">@</span>
+                            <strong>Gmail</strong>
+                            <span class="contact-detail-value">bindoyreynaldino07@gmail.com</span>
+                        </h4>
+                        <h4 class="contact-detail--phone">
+                            <span class="contact-detail-icon" aria-hidden="true">+</span>
+                            <strong>Cellphone</strong>
+                            <span class="contact-detail-value">09910477485</span>
+                        </h4>
                     </div>
                 </section>
             </div>
@@ -752,7 +760,6 @@
 
         if ("IntersectionObserver" in window && !prefersReducedMotion) {
             document.documentElement.classList.add("film-reveal-ready");
-
             const chapterObserver = new IntersectionObserver((entries, observer) => {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
@@ -763,6 +770,7 @@
             }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
 
             filmChapters.forEach((chapter) => chapterObserver.observe(chapter));
+
         }
 
         const contactPreviewImage = document.querySelector("#contact-preview-image");
@@ -777,6 +785,41 @@
             entry.addEventListener("mouseenter", showContactImage);
             entry.addEventListener("focusin", showContactImage);
         });
+
+        const seasonSections = [
+            { id: "family", season: "summer", link: ".season-link--summer" },
+            { id: "moments", season: "spring", link: ".season-link--spring" },
+            { id: "inspirations", season: "autumn", link: ".season-link--autumn" },
+            { id: "future", season: "winter", link: ".season-link--winter" }
+        ];
+        const seasonLinks = document.querySelectorAll(".season-link");
+
+        const setActiveSeason = (season, linkSelector) => {
+            document.body.dataset.season = season;
+            seasonLinks.forEach((link) => link.classList.remove("is-active"));
+            document.querySelector(linkSelector)?.classList.add("is-active");
+        };
+
+        if ("IntersectionObserver" in window) {
+            const seasonObserver = new IntersectionObserver((entries) => {
+                const visibleSection = entries
+                    .filter((entry) => entry.isIntersecting)
+                    .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+                if (visibleSection) {
+                    const active = seasonSections.find((item) => item.id === visibleSection.target.id);
+                    if (active) setActiveSeason(active.season, active.link);
+                }
+            }, {
+                threshold: [0.03, 0.12, 0.35],
+                rootMargin: "-72px 0px -48% 0px"
+            });
+
+            seasonSections.forEach((item) => {
+                const section = document.getElementById(item.id);
+                if (section) seasonObserver.observe(section);
+            });
+        }
     </script>
 </body>
 
