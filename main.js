@@ -62,3 +62,14 @@ if ("IntersectionObserver" in window) {
         if (section) seasonObserver.observe(section);
     });
 }
+
+const scrollToTopLink = document.querySelector(".scroll-to-top");
+
+if (scrollToTopLink) {
+    const updateScrollToTopVisibility = () => {
+        scrollToTopLink.classList.toggle("is-visible", window.scrollY > 320);
+    };
+
+    window.addEventListener("scroll", updateScrollToTopVisibility, { passive: true });
+    updateScrollToTopVisibility();
+}
